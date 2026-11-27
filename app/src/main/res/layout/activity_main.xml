@@ -2,58 +2,96 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
+    android:padding="20dp"
     tools:context=".MainActivity">
 
     <TextView
-        android:id="@+id/tvHeader"
+        android:id="@+id/tvHeaderTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="COMPLAB 1"
-        android:textSize="20sp"
+        android:text="CompLab 2 - Workstation Readiness"
+        android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <ScrollView
+    <TextView
+        android:id="@+id/tvStationTitle"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp"
-        app:layout_constraintBottom_toTopOf="@id/btnSimulateTick"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="PC-07 - Android Studio SDK"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/tvStationStatus"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvHeaderTitle" />
+
+    <TextView
+        android:id="@+id/tvStationStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="Needs Check"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintBaseline_toBaselineOf="@id/tvStationTitle"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvStationSpec"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Note: Emulator slow to boot"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvHeader">
-
-        <TextView
-            android:id="@+id/tvLifecycleLog"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Lifecycle log..."
-            android:textIsSelectable="true" />
-    </ScrollView>
+        app:layout_constraintTop_toBottomOf="@id/tvStationTitle" />
 
     <Button
-        android:id="@+id/btnSimulateTick"
+        android:id="@+id/btnSwitchStation"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="Simulate Tick"
-        app:layout_constraintBottom_toTopOf="@id/btnClearLog"
+        android:layout_marginTop="20dp"
+        android:text="Switch Station"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvStationSpec" />
 
     <Button
-        android:id="@+id/btnClearLog"
+        android:id="@+id/btnInspect"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Clear Log"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="8dp"
+        android:text="Inspect"
+        app:layout_constraintEnd_toStartOf="@+id/btnShareStatus"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnSwitchStation" />
+
+    <Button
+        android:id="@+id/btnShareStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Share Status"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toEndOf="@+id/btnInspect"
+        app:layout_constraintTop_toTopOf="@id/btnInspect" />
+
+    <Button
+        android:id="@+id/btnLabSupport"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Lab Maintenance Contact"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnInspect" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
