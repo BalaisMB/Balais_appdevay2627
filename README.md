@@ -24,3 +24,13 @@ Enhancement 2: Use an implicit Intent (Intent.ACTION_VIEW or Intent.ACTION_DIAL)
 
 
 Laboratory Discussion: Compare when to use ConstraintLayout, LinearLayout, and RelativeLayout, and explain the difference between explicit and implicit Intents in LabCheck.
+
+**BALAIS_APPDEV2627_3**
+
+Enhancement Instructions
+Enhancement 1: Add a third filter button (Needs Check) so users can isolate Needs Check separately from Issue Logged.
+
+Enhancement 2: Color-code status text distinctly (Ready in green, Needs Check in amber, Issue Logged in red) inside StationAdapter.
+
+Laboratory Discussion
+Discuss Fragment vs. Activity responsibilities, why duplicating a fragment in both XML (android:name) and FragmentTransaction causes click interception issues, and how applyCurrentFilter() keeps the UI consistent after returning from StationDetailActivity.
