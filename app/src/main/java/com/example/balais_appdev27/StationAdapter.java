@@ -3,9 +3,12 @@ package com.example.balais_appdev27;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.balais_appdev27.databinding.ItemStationCardBinding;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,6 +17,11 @@ public class StationAdapter extends RecyclerView.Adapter<StationAdapter.StationV
     public interface OnStationClickListener {
         void onStationClick(WorkStation station);
     }
+
+    private static final int COLOR_READY = Color.parseColor("#2E7D32");
+    private static final int COLOR_NEEDS_CHECK = Color.parseColor("#ED6C02");
+    private static final int COLOR_ISSUE_LOGGED = Color.parseColor("#D32F2F");
+    private static final int COLOR_DEFAULT = Color.parseColor("#424242");
 
     private final List<WorkStation> items = new ArrayList<>();
     private final OnStationClickListener listener;
@@ -54,12 +62,15 @@ public class StationAdapter extends RecyclerView.Adapter<StationAdapter.StationV
         holder.binding.tvCardStatus.setText("Status: " + status);
         holder.binding.tvCardNote.setText(note);
 
-        if ("Ready".equalsIgnoreCase(status)) {
-            holder.binding.tvCardStatus.setTextColor(Color.parseColor("#2E7D32"));
-        } else if ("Needs Check".equalsIgnoreCase(status)) {
-            holder.binding.tvCardStatus.setTextColor(Color.parseColor("#ED6C02"));
-        } else if ("Issue Logged".equalsIgnoreCase(status)) {
-            holder.binding.tvCardStatus.setTextColor(Color.parseColor("#D32F2F"));
+        String trimmedStatus = status.trim();
+        if ("Ready".equalsIgnoreCase(trimmedStatus)) {
+            holder.binding.tvCardStatus.setTextColor(COLOR_READY);
+        } else if ("Needs Check".equalsIgnoreCase(trimmedStatus)) {
+            holder.binding.tvCardStatus.setTextColor(COLOR_NEEDS_CHECK);
+        } else if ("Issue Logged".equalsIgnoreCase(trimmedStatus)) {
+            holder.binding.tvCardStatus.setTextColor(COLOR_ISSUE_LOGGED);
+        } else {
+            holder.binding.tvCardStatus.setTextColor(COLOR_DEFAULT);
         }
 
         holder.itemView.setOnClickListener(v -> {
@@ -77,7 +88,7 @@ public class StationAdapter extends RecyclerView.Adapter<StationAdapter.StationV
     static class StationViewHolder extends RecyclerView.ViewHolder {
         final ItemStationCardBinding binding;
 
-        StationViewHolder(ItemStationCardBinding binding) {
+        StationViewHolder(@NonNull ItemStationCardBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }

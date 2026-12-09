@@ -7,13 +7,16 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.example.balais_appdev27.databinding.FragmentStationListBinding;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,31 +33,34 @@ public class StationListFragment extends Fragment {
 
     private final ActivityResultLauncher<Intent> detailLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
-                    Intent data = result.getData();
-                    String id = data.getStringExtra(StationDetailActivity.EXTRA_STATION_ID);
-                    String newStatus = data.getStringExtra(StationDetailActivity.EXTRA_STATUS);
-                    String newNote = data.getStringExtra(StationDetailActivity.EXTRA_ISSUE_NOTE);
+                if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+                    return;
+                }
 
-                    if (id != null) {
-                        for (WorkStation w : masterList) {
-                            if (id.equals(w.getId())) {
-                                if (newStatus != null) {
-                                    w.setStatus(newStatus);
-                                }
-                                if (newNote != null) {
-                                    w.setIssueNote(newNote);
-                                }
-                                break;
+                Intent data = result.getData();
+                String id = data.getStringExtra(StationDetailActivity.EXTRA_STATION_ID);
+                String newStatus = data.getStringExtra(StationDetailActivity.EXTRA_STATUS);
+                String newNote = data.getStringExtra(StationDetailActivity.EXTRA_ISSUE_NOTE);
+
+                if (id != null) {
+                    for (WorkStation w : masterList) {
+                        if (w != null && id.equals(w.getId())) {
+                            if (newStatus != null) {
+                                w.setStatus(newStatus);
                             }
+                            if (newNote != null) {
+                                w.setIssueNote(newNote);
+                            }
+                            break;
                         }
                     }
+                }
 
-                    applyCurrentFilter();
-                    if (newStatus != null) {
-                        Toast.makeText(requireContext(), "Inspection saved: " + newStatus,
-                                Toast.LENGTH_SHORT).show();
-                    }
+                applyCurrentFilter();
+
+                if (newStatus != null && isAdded()) {
+                    Toast.makeText(requireContext(), "Inspection saved: " + newStatus,
+                            Toast.LENGTH_SHORT).show();
                 }
             });
 
@@ -69,11 +75,15 @@ public class StationListFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
         if (masterList.isEmpty()) {
             seedSampleStations();
         }
 
         adapter = new StationAdapter(station -> {
+            if (station == null) {
+                return;
+            }
             Intent intent = new Intent(requireContext(), StationDetailActivity.class);
             intent.putExtra(StationDetailActivity.EXTRA_STATION_ID, station.getId());
             intent.putExtra(StationDetailActivity.EXTRA_STATION_CODE, station.getStationCode());
@@ -85,7 +95,6 @@ public class StationListFragment extends Fragment {
 
         binding.rvStations.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvStations.setAdapter(adapter);
-        applyCurrentFilter();
 
         binding.btnFilterAll.setOnClickListener(v -> {
             currentFilter = FILTER_ALL;
@@ -101,6 +110,8 @@ public class StationListFragment extends Fragment {
             currentFilter = FILTER_ISSUES;
             applyCurrentFilter();
         });
+
+        applyCurrentFilter();
     }
 
     private void applyCurrentFilter() {
@@ -115,6 +126,9 @@ public class StationListFragment extends Fragment {
 
         List<WorkStation> filtered = new ArrayList<>();
         for (WorkStation w : masterList) {
+            if (w == null) {
+                continue;
+            }
             String status = w.getStatus();
             if (currentFilter == FILTER_NEEDS_CHECK && "Needs Check".equalsIgnoreCase(status)) {
                 filtered.add(w);
